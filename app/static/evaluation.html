@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Evaluation – Lazy UI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="evaluation.css">
+  <script type="module" src="evaluation.js"></script>
+</head>
+<body class="dashboard">
+  <header class="top">
+    <a href="/">Lazy UI</a>
+    <h1 data-text="evaluation"></h1>
+    <button id="language" class="quiet" type="button"></button>
+  </header>
+  <p id="error" class="note error" role="alert"></p>
+
+  <section class="controls">
+    <button id="start" class="primary" type="button" data-text="startRun"></button>
+    <label><input id="with-answers" type="checkbox" checked> <span data-text="withAnswers"></span></label>
+    <span id="progress" hidden><progress id="progress-bar"></progress> <span id="progress-text"></span>
+      <button id="stop" class="quiet" type="button" data-text="stop"></button></span>
+    <label id="picker"><span data-text="showRun"></span> <select id="runs"></select></label>
+    <button id="delete-run" class="quiet" type="button" data-text="deleteRun"></button>
+  </section>
+
+  <div id="results"></div>
+
+  <section aria-labelledby="failures-title" id="failures-section" hidden>
+    <h2 id="failures-title" data-text="failures"></h2>
+    <label><span data-text="searchMode"></span> <select id="failure-mode"></select></label>
+    <ul id="failures"></ul>
+  </section>
+
+  <section aria-labelledby="cases-title">
+    <h2 id="cases-title" data-text="testSet"></h2>
+    <p class="hint" data-text="testSetHint"></p>
+    <p class="case-actions">
+      <button id="add-case" class="primary" type="button" data-text="addQuestion"></button>
+      <button id="add-samples" class="outline" type="button" data-text="addSamples"></button>
+    </p>
+    <ul id="cases"></ul>
+  </section>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="case-form">
+      <h2 id="editor-title" data-text="testQuestion"></h2>
+      <label><span data-text="type"></span> <select name="type"></select></label>
+      <label><span data-text="question"></span> <textarea name="question" rows="2" dir="auto" required maxlength="2000"></textarea></label>
+      <div id="expected">
+        <label><span data-text="document"></span> <select name="document"></select></label>
+        <label><span data-text="expectedPassage"></span> <textarea name="evidence" rows="3" dir="auto" maxlength="2000"></textarea>
+          <small data-text="passageHint"></small></label>
+        <label><span data-text="expectedAnswer"></span> <textarea name="answer" rows="2" dir="auto" maxlength="2000"></textarea></label>
+      </div>
+      <p id="editor-error" class="note error" role="alert"></p>
+      <p class="case-actions">
+        <button class="primary" type="submit" data-text="save"></button>
+        <button id="cancel" class="outline" type="button" data-text="cancel"></button>
+      </p>
+    </form>
+  </dialog>
+  <div id="tooltip" role="status" hidden></div>
+</body>
+</html>

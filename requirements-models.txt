@@ -1,0 +1,3 @@
+# Large. Not needed for the tests.
+torch==2.16.0
+sentence-transformers==6.3.0

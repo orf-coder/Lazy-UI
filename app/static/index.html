@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Lazy UI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <aside id="library">
+    <header>
+      <h1>Lazy UI</h1>
+      <button id="language" class="quiet" type="button"></button>
+      <button id="close-library" class="quiet narrow-only" type="button" data-label="close">✕</button>
+    </header>
+
+    <section aria-labelledby="documents-title">
+      <h2 id="documents-title" data-text="documents"></h2>
+      <label id="upload" class="upload">
+        <input id="files" type="file" multiple accept=".pdf,.docx,.txt,.md">
+        <span data-text="upload"></span>
+        <small data-text="uploadHint"></small>
+      </label>
+      <div id="upload-errors" role="alert"></div>
+      <ul id="documents"></ul>
+      <p id="scope" class="hint" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="history-title">
+      <h2 id="history-title" data-text="history"></h2>
+      <ul id="history"></ul>
+    </section>
+    <a href="evaluation.html" data-text="evaluation"></a>
+  </aside>
+
+  <main>
+    <header class="narrow-only">
+      <button id="open-library" class="quiet" type="button" data-text="openLibrary"></button>
+    </header>
+    <nav id="views">
+      <button type="button" data-view="ask" data-text="viewAsk" aria-pressed="true"></button>
+      <button type="button" data-view="summary" data-text="viewSummary" aria-pressed="false"></button>
+      <button type="button" data-view="review" data-text="viewReview" aria-pressed="false"></button>
+    </nav>
+
+    <section id="view-ask" class="view">
+    <div id="thread" aria-live="polite"></div>
+    <button id="new-conversation" class="plain" type="button" data-text="newConversation" hidden></button>
+    <form id="ask">
+      <textarea id="question" rows="2" maxlength="2000" dir="auto" required data-label="placeholder"></textarea>
+      <div class="actions">
+        <label class="switch"><input id="compare" type="checkbox"> <span data-text="compare"></span></label>
+        <span id="compare-hint" class="hint"></span>
+        <label><span data-text="replyIn"></span>
+          <select id="reply-language">
+            <option value="" data-text="replyAuto"></option>
+            <option value="en">English</option>
+            <option value="ur" lang="ur">اردو</option>
+            <option value="roman">Roman Urdu</option>
+          </select>
+        </label>
+        <button id="send" type="submit" data-text="ask"></button>
+      </div>
+    </form>
+    </section>
+
+    <section id="view-summary" class="view" hidden>
+      <div class="controls">
+        <label><span data-text="paper"></span> <select id="summary-document"></select></label>
+        <label><span data-text="writeIn"></span>
+          <select id="summary-language">
+            <option value="" data-text="paperLanguage"></option>
+            <option value="en">English</option>
+            <option value="ur" lang="ur">اردو</option>
+            <option value="roman">Roman Urdu</option>
+          </select>
+        </label>
+        <button id="start-summary" class="primary" type="button"></button>
+      </div>
+      <div id="summary" class="page"></div>
+    </section>
+
+    <section id="view-review" class="view" hidden>
+      <div class="controls">
+        <label><span data-text="writeIn"></span>
+          <select id="review-language">
+            <option value="en">English</option>
+            <option value="ur" lang="ur">اردو</option>
+            <option value="roman">Roman Urdu</option>
+          </select>
+        </label>
+        <button id="start-review" class="primary" type="button"></button>
+        <span id="review-hint" class="hint"></span>
+        <label id="saved-reviews" hidden><span data-text="savedTables"></span> <select id="saved-review"></select></label>
+      </div>
+      <div id="review" class="page"></div>
+    </section>
+  </main>
+
+  <aside id="evidence" aria-labelledby="evidence-title" hidden>
+    <header>
+      <h2 id="evidence-title" tabindex="-1"></h2>
+      <a id="open-file" target="_blank" rel="noopener" data-text="openFile"></a>
+      <button id="close-evidence" class="quiet" type="button" data-label="close">✕</button>
+    </header>
+    <blockquote id="passage"></blockquote>
+    <p id="locate-notice" class="note" role="status"></p>
+    <div id="viewer"></div>
+  </aside>
+</body>
+</html>

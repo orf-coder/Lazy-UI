@@ -150,22 +150,6 @@ pgvector. GitHub Actions runs everything on each push. The tests use
 small fake models from `tests/fakes.py`, which are never part of the app, so they check the code and
 not the quality of answers.
 
-## Limits
-
-- A long paper takes many model calls, so without a GPU a summary can take hours. Try a short one first.
-- Text in figures and images is not read, and tables are read as plain text, so check numbers from them.
-- Scanned pages need OCR first, for example with [OCRmyPDF](https://ocrmypdf.readthedocs.io).
-- Some older Urdu PDFs use fonts that extract as wrong letters. Many are detected, but not all. Garbled
-  pages are left out of search and named on the document. Files added before this check existed
-  must be deleted and added again.
-- DOCX, TXT and MD files have no fixed pages, so citations point to sections.
-- Roman Urdu is recognised by common words, so a very short question may be taken for English.
-- PDFs added before the Urdu repair existed must be deleted and added again.
-- PDF highlighting has been checked with Arabic-style Urdu fonts, not with Nastaliq fonts.
-- Each question stands alone. Earlier questions are saved but not used as context.
-- Error messages from the server are in English only.
-- There is no login. Keep it on your own computer.
-
 ## Model licences
 
 BGE-M3: MIT. BGE-reranker-v2-m3: Apache 2.0. Qwen3 8B: Apache 2.0.

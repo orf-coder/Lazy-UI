@@ -1,0 +1,58 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000" # this computer only; there is no login
+    environment:
+      PGHOST: db
+      PGUSER: lazy
+      PGDATABASE: lazy
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}
+      LAZY_OLLAMA_URL: http://ollama:11434
+      LAZY_LLM_MODEL: ${LLM_MODEL:-qwen3:8b}
+      LAZY_JUDGE_MODEL: ${JUDGE_MODEL:-}
+      LAZY_ROMAN_QUERY: ${ROMAN_QUERY:-english}
+    volumes:
+      - app-data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+
+  db:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_USER: lazy
+      POSTGRES_DB: lazy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "lazy", "-d", "lazy"]
+      interval: 3s
+      retries: 20
+
+  ollama:
+    image: ollama/ollama:0.40.25
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      retries: 20
+
+  # Downloads the language model once, then exits.
+  model:
+    image: ollama/ollama:0.40.25
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${LLM_MODEL:-qwen3:8b}"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+volumes:
+  app-data:
+  db-data:
+  ollama-data:

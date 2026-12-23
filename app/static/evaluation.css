@@ -1,0 +1,59 @@
+.dashboard {
+  --series-vector: light-dark(#257de0, #338ced);
+  --series-hybrid: light-dark(#f47230, #e76624);
+  --series-hybrid_rerank: light-dark(#00b894, #00a888);
+  display: block; height: auto; max-width: 72rem; margin-inline: auto; padding: 1rem 1.5rem 4rem;
+}
+.dashboard a { color: var(--accent); }
+.dashboard h2 { margin-bottom: 0.35rem; font-size: 1.2rem; font-weight: 600; }
+.dashboard section { margin-block: 2.25rem; }
+.dashboard select, .dashboard textarea { padding: 0.35rem 0.5rem; border: 1px solid var(--soft); border-radius: 6px; background: var(--page); color: inherit; font: inherit; max-width: 100%; }
+.top { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+.top h1 { flex: 1; font-size: 1.6rem; font-weight: 650; }
+.primary { padding: 0.45rem 1.1rem; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.outline { padding: 0.45rem 1.1rem; border: 1px solid var(--soft); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; }
+.dashboard .controls { margin-block: 1.25rem; }
+#picker { margin-inline-start: auto; }
+#progress { display: inline-flex; align-items: center; gap: 0.5rem; }
+progress { accent-color: var(--accent); }
+
+.charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.75rem 2.5rem; margin-top: 1rem; }
+figure { margin: 0; }
+figcaption { margin-bottom: 0.5rem; }
+figcaption small { display: block; }
+.row { display: grid; grid-template-columns: 8.5rem 1fr 3.25rem; align-items: center; gap: 0.6rem; min-height: 1.75rem; border-radius: 4px; font-size: 0.9rem; }
+.row:hover { background: var(--shelf); }
+.track { block-size: 14px; border-inline-start: 1px solid var(--soft); }
+.bar { display: block; block-size: 100%; border-start-end-radius: 4px; border-end-end-radius: 4px; background: var(--series-vector); }
+.bar[data-series="hybrid"] { background: var(--series-hybrid); }
+.bar[data-series="hybrid_rerank"] { background: var(--series-hybrid_rerank); }
+.row .value { text-align: end; font-variant-numeric: tabular-nums; direction: ltr; }
+[dir="rtl"] .row .value { text-align: left; }
+#tooltip { position: absolute; z-index: 3; max-width: 18rem; padding: 0.4rem 0.7rem; border-radius: 6px; background: var(--ink); color: var(--page); font-size: 0.85rem; pointer-events: none; }
+
+.scroll { overflow-x: auto; }
+table { margin-top: 0.75rem; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+thead th { font-weight: 600; min-width: 6.5rem; }
+tbody th { font-weight: 500; white-space: nowrap; }
+
+#failures, #cases { margin-top: 0.75rem; }
+#failures > li { display: block; margin: 0; }
+#failures details { margin: 0; padding-block: 0.6rem; border-top: 1px solid var(--line); }
+#failures summary { width: auto; color: var(--ink); font-size: 1rem; }
+#failures details p { margin: 0.5rem 1.1rem; white-space: pre-line; }
+#failures details p small { display: block; }
+#failures details p span { display: block; }
+.reason { display: inline-block; margin-inline-start: 0.6rem; color: var(--error); font-size: 0.85rem; }
+#cases li { display: flex; align-items: start; gap: 0.25rem; padding-block: 0.55rem; border-top: 1px solid var(--line); }
+#cases li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.case-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+
+dialog { width: min(38rem, calc(100% - 2rem)); padding: 1.5rem; border: 1px solid var(--line); border-radius: 12px; background: var(--page); color: var(--ink); }
+dialog::backdrop { background: rgb(0 0 0 / 0.4); }
+dialog label { display: block; margin-top: 0.9rem; font-weight: 600; }
+dialog label > * { font-weight: 400; }
+dialog label > span { font-weight: 600; }
+dialog label > select, dialog label > textarea { display: block; font-weight: 400; width: 100%; margin-top: 0.25rem; }
+@media (max-width: 48rem) { .dashboard { padding-inline: 1rem; } #picker { margin-inline-start: 0; } .row { grid-template-columns: 7.5rem 1fr 3rem; } }
