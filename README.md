@@ -138,10 +138,18 @@ Any field in `app/config.py` can be set as `LAZY_<NAME>` in the app's environmen
 `LAZY_PART_TOKENS` together reads a long paper in fewer parts. A different embedding model must produce 1024 numbers per chunk
 (or change `vector(1024)` in `postgres.py`), and documents must be deleted and added again.
 
+## Python dependencies
+
+The dependency lists are split by purpose. `requirements-runtime.txt` contains the app's web and
+database packages. `requirements-test.txt` includes those packages plus pytest for local and CI tests.
+`requirements-ml.txt` contains PyTorch and sentence-transformers, which are much larger model libraries;
+keeping them separate avoids installing them just to run the tests. The Docker image installs all three
+groups it needs: runtime and model dependencies.
+
 ## Tests
 
 ```
-pip install -r requirements-dev.txt
+pip install -r requirements-test.txt
 pytest
 ```
 
